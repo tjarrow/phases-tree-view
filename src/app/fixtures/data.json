@@ -1,0 +1,41 @@
+{
+  "phases": [
+    {
+      "id": 8,
+      "parentId": null,
+      "name": "Master",
+      "releaseDate": null,
+      "active": true
+    },
+    {
+      "id": 122,
+      "parentId": 8,
+      "name": "phase 1",
+      "releaseDate": null,
+      "active": true
+    },
+    {
+      "id": 134,
+      "parentId": 122,
+      "name": "phase 2",
+      "releaseDate": null,
+      "active": true
+    },
+    {
+      "id": 135,
+      "parentId": 8,
+      "name": "phase 3",
+      "releaseDate": null,
+      "active": true
+    }
+  ],
+  "releasedPhases": [
+    {
+      "id": 136,
+      "parentId": null,
+      "name": "old phase",
+      "releaseDate": 1632299169000,
+      "active": false
+    }
+  ]
+}

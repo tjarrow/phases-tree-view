@@ -1,0 +1,32 @@
+<article class="card" [class.released]="released">
+  <div class="text">
+    <h3>{{ phase.name }}</h3>
+    <p *ngIf="released && releaseLabel" class="meta">{{ releaseLabel }}</p>
+  </div>
+  <button
+    #trigger
+    *ngIf="showMenu"
+    type="button"
+    class="more"
+    [attr.aria-expanded]="menuOpen"
+    aria-haspopup="menu"
+    [attr.aria-label]="'Actions for ' + phase.name"
+    (click)="onMenuClick($event)">
+    <svg viewBox="0 0 18 18" aria-hidden="true">
+      <circle cx="3.5" cy="9" r="1.35"/>
+      <circle cx="9" cy="9" r="1.35"/>
+      <circle cx="14.5" cy="9" r="1.35"/>
+    </svg>
+  </button>
+  <app-phase-menu
+    *ngIf="menuOpen"
+    [top]="menuTop"
+    [left]="menuLeft"
+    [canCreate]="canCreate"
+    [canChangeParent]="canChangeParent"
+    [canArchive]="canArchive"
+    (create)="createPhase.emit()"
+    (changeParent)="changeParent.emit()"
+    (archive)="archive.emit()">
+  </app-phase-menu>
+</article>

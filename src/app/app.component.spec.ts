@@ -1,12 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { AppComponent } from './app.component';
+import { TreeviewModule } from './treeview/treeview.module';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        RouterTestingModule
+        RouterTestingModule,
+        TreeviewModule
       ],
       declarations: [
         AppComponent
@@ -20,16 +22,13 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have as title 'medisafe_test'`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('medisafe_test');
-  });
-
-  it('should render title', () => {
+  it('feeds the fixture file into the phase tree', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain('medisafe_test app is running!');
+    expect(compiled.textContent).toContain('Master');
+    expect(compiled.textContent).toContain('phase 2');
+    expect(compiled.textContent).toContain('old phase');
+    expect(compiled.textContent).toContain('Released Sep 22, 2021');
   });
 });

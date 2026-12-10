@@ -1,0 +1,95 @@
+<div class="page">
+  <section class="section" data-section="development" aria-label="Phases in development">
+    <h2>Phases (in development)</h2>
+    <div class="tree-scroll" data-testid="tree-scroll" (scroll)="activeMenuId = null">
+      <div class="tree">
+        <div
+          class="row"
+          *ngFor="let node of flatPhases; trackBy: trackPhase"
+          [attr.data-phase-id]="node.phase.id"
+          [attr.data-level]="node.level">
+          <div class="guides" aria-hidden="true">
+            <span
+              class="guide"
+              *ngFor="let guide of node.guides; let last = last"
+              [class.continues]="guide.continues"
+              [class.elbow]="last"></span>
+          </div>
+          <app-phase-block
+            class="block"
+            [phase]="node.phase"
+            [menuOpen]="activeMenuId === node.phase.id"
+            [canCreate]="true"
+            [canChangeParent]="canChangeParent(node.phase)"
+            [canArchive]="canArchive(node.phase)"
+            (menuToggle)="toggleMenu(node.phase.id)"
+            (createPhase)="openCreate(node.phase)"
+            (changeParent)="openReparent(node.phase)"
+            (archive)="archive(node.phase)">
+          </app-phase-block>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-section="released" aria-label="Previous releases">
+    <h2>Previous releases</h2>
+    <div
+      class="released-row"
+      *ngFor="let phase of releasedPhases; trackBy: trackReleased"
+      [attr.data-phase-id]="phase.id">
+      <app-phase-block
+        [phase]="phase"
+        [released]="true"
+        [menuOpen]="activeMenuId === phase.id"
+        [canCreate]="false"
+        [canChangeParent]="false"
+        [canArchive]="false"
+        (menuToggle)="toggleMenu(phase.id)">
+      </app-phase-block>
+    </div>
+  </section>
+</div>
+
+<app-phase-dialog
+  *ngIf="createParent"
+  title="Create phase"
+  confirmLabel="Create"
+  [confirmDisabled]="!draftName.trim()"
+  (confirmed)="confirmCreate()"
+  (cancelled)="createParent = null">
+  <p class="hint">Child of {{ createParent.name }}</p>
+  <label class="field">
+    <span>Name</span>
+    <input
+      #nameInput
+      type="text"
+      data-testid="phase-name-input"
+      [value]="draftName"
+      placeholder="Phase name"
+      autofocus
+      (input)="onNameInput(nameInput.value)"
+      (keyup.enter)="confirmCreate()">
+  </label>
+</app-phase-dialog>
+
+<app-phase-dialog
+  *ngIf="reparentPhase"
+  title="Change parent phase"
+  confirmLabel="Save"
+  [confirmDisabled]="selectedParentId == null || selectedParentId === reparentPhase.parentId"
+  (confirmed)="confirmReparent()"
+  (cancelled)="reparentPhase = null">
+  <p class="hint">{{ reparentPhase.name }}</p>
+  <div class="choices" role="radiogroup" aria-label="New parent phase">
+    <label class="choice" *ngFor="let option of parentChoices" [style.paddingLeft.px]="12 + option.level * 16">
+      <input
+        type="radio"
+        name="next-parent"
+        [attr.data-testid]="'parent-option-' + option.phase.id"
+        [checked]="selectedParentId === option.phase.id"
+        (change)="selectedParentId = option.phase.id">
+      <span>{{ option.phase.name }}</span>
+    </label>
+  </div>
+</app-phase-dialog>

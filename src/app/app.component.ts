@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import data from './fixtures/data.json';
+import { PhaseCollection } from './models/phase.model';
 
 @Component({
   selector: 'app-root',
@@ -6,5 +8,5 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'medisafe_test';
+  data = data as PhaseCollection;
 }

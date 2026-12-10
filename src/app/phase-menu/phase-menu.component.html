@@ -1,0 +1,22 @@
+<div class="menu" role="menu" [style.top.px]="top" [style.left.px]="left" (click)="$event.stopPropagation()">
+  <button type="button" role="menuitem" data-testid="action-create" [disabled]="!canCreate" (click)="create.emit()">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    Create phase
+  </button>
+  <button type="button" role="menuitem" data-testid="action-reparent" [disabled]="!canChangeParent" (click)="changeParent.emit()">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="3.5" width="9" height="6" rx="1"/>
+      <rect x="12" y="14.5" width="9" height="6" rx="1"/>
+      <path d="M7.5 9.5v3h8v2"/>
+    </svg>
+    Change parent phase
+  </button>
+  <button type="button" role="menuitem" data-testid="action-archive" [disabled]="!canArchive" (click)="archive.emit()">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 7h14"/>
+      <path d="M9 7V5h6v2"/>
+      <path d="M7.5 7l.8 12h7.4l.8-12"/>
+    </svg>
+    Archive
+  </button>
+</div>

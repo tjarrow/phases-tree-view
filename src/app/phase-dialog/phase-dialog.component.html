@@ -1,0 +1,14 @@
+<div class="backdrop" (click)="cancelled.emit()">
+  <div class="panel" role="dialog" aria-modal="true" [attr.aria-label]="title" (click)="$event.stopPropagation()">
+    <h2>{{ title }}</h2>
+    <div class="body">
+      <ng-content></ng-content>
+    </div>
+    <div class="actions">
+      <button type="button" class="ghost" (click)="cancelled.emit()">Cancel</button>
+      <button type="button" class="primary" data-testid="dialog-confirm" [disabled]="confirmDisabled" (click)="confirmed.emit()">
+        {{ confirmLabel }}
+      </button>
+    </div>
+  </div>
+</div>

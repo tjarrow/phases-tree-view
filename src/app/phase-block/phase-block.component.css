@@ -1,0 +1,73 @@
+:host {
+  display: block;
+  height: 100%;
+  min-width: 0;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 100%;
+  min-height: 44px;
+  padding: 8px 8px 8px 16px;
+  background: #fff;
+  border-radius: 4px;
+}
+
+.card.released {
+  min-height: 56px;
+  background: #eeeff3;
+}
+
+.text {
+  min-width: 0;
+}
+
+h3 {
+  margin: 0;
+  overflow: hidden;
+  color: #1e4d73;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.released h3 {
+  color: #2a3138;
+}
+
+.meta {
+  margin: 2px 0 0;
+  color: #8b939c;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #8b95a1;
+  cursor: pointer;
+}
+
+.more:hover,
+.more[aria-expanded="true"] {
+  background: rgba(36, 48, 56, 0.06);
+}
+
+svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
