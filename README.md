@@ -1,27 +1,45 @@
-# MedisafeTest
+# Development phase tree viewer
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 13.3.5.
+Angular app for tracking development phases and previous releases. Active phases form a single tree. Archived phases are listed on their own, with no parent.
 
-## Development server
+## Phases in development
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+The fixture in `src/app/fixtures/data.json` is passed into `app-treeview` as its `data` input. The tree has one root. Each child is indented one step past its parent, and siblings stay on the same step. When a deep indent no longer fits the screen, the development list scrolls horizontally.
 
-## Code scaffolding
+Each phase has an actions menu:
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- **Create phase** adds a child under that phase.
+- **Change parent phase** moves the phase under another phase. The root stays the only top-level phase, and a phase cannot be moved under itself or one of its descendants.
+- **Archive** moves the phase to Previous releases, clears its parent, and reattaches its children to the parent it had. The root cannot be archived.
 
-## Build
+## Previous releases
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Released phases show the name and a release date (`Released Sep 22, 2021`). They are not part of the development tree.
 
-## Running unit tests
+## Project layout
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+| Piece | Role |
+| --- | --- |
+| `app-treeview` | Renders both lists and handles create, reparent, and archive |
+| `app-phase-block` | Reusable phase card |
+| `app-phase-menu` | Actions menu |
+| `app-phase-dialog` | Create and change-parent dialogs |
+| `PhaseTreeService` | Tree flattening and the edit rules |
 
-## Running end-to-end tests
+## Development
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+Requires Node.js and npm.
 
-## Further help
+```bash
+npm install
+npm start
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Open `http://localhost:4200/`. The app reloads when source files change.
+
+```bash
+npm test
+npm run build
+```
+
+`npm test` runs the unit tests with Karma. `npm run build` writes the production build to `dist/`.
