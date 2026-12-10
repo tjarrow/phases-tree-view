@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
+  standalone: false,
   selector: 'app-phase-menu',
   templateUrl: './phase-menu.component.html',
   styleUrls: ['./phase-menu.component.css']

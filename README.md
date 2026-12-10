@@ -28,7 +28,7 @@ Released phases show the name and a release date (`Released Sep 22, 2021`). They
 
 ## Development
 
-Requires Node.js and npm.
+Requires Node.js 22.22 or later, 24.15 or later, or 26 or later, plus npm. Angular 22 does not support odd-numbered Node releases such as 23 or 25.
 
 ```bash
 npm install

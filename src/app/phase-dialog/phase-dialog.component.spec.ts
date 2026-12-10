@@ -32,7 +32,7 @@ describe('PhaseDialogComponent', () => {
   });
 
   it('disables confirm when requested', () => {
-    component.confirmDisabled = true;
+    fixture.componentRef.setInput('confirmDisabled', true);
     fixture.detectChanges();
 
     const confirm = fixture.nativeElement.querySelector('[data-testid="dialog-confirm"]') as HTMLButtonElement;

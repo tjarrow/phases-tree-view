@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
+  standalone: false,
   selector: 'app-phase-dialog',
   templateUrl: './phase-dialog.component.html',
   styleUrls: ['./phase-dialog.component.css']

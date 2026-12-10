@@ -35,8 +35,8 @@ describe('PhaseBlockComponent', () => {
   });
 
   it('renders the release date for a released phase', () => {
-    component.phase = { ...phase, releaseDate: 1632299169000, active: false };
-    component.released = true;
+    fixture.componentRef.setInput('phase', { ...phase, releaseDate: 1632299169000, active: false });
+    fixture.componentRef.setInput('released', true);
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('.meta').textContent).toBe('Released Sep 22, 2021');
@@ -48,7 +48,7 @@ describe('PhaseBlockComponent', () => {
     fixture.nativeElement.querySelector('.more').click();
     expect(component.menuToggle.emit).toHaveBeenCalled();
 
-    component.menuOpen = true;
+    fixture.componentRef.setInput('menuOpen', true);
     fixture.detectChanges();
     fixture.nativeElement.querySelector('[data-testid="action-create"]').click();
     expect(component.createPhase.emit).toHaveBeenCalled();

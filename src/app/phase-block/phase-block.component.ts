@@ -2,6 +2,7 @@ import { Component, ElementRef, EventEmitter, Input, OnChanges, Output, SimpleCh
 import { formatReleasedLabel, Phase } from '../models/phase.model';
 
 @Component({
+  standalone: false,
   selector: 'app-phase-block',
   templateUrl: './phase-block.component.html',
   styleUrls: ['./phase-block.component.css']

@@ -3,6 +3,7 @@ import { FlatPhase, Phase, PhaseCollection } from '../models/phase.model';
 import { PhaseTreeService } from '../services/phase-tree.service';
 
 @Component({
+  standalone: false,
   selector: 'app-treeview',
   templateUrl: './treeview.component.html',
   styleUrls: ['./treeview.component.css']

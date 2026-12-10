@@ -32,9 +32,9 @@ describe('PhaseMenuComponent', () => {
   });
 
   it('disables actions that are not allowed', () => {
-    component.canCreate = false;
-    component.canChangeParent = false;
-    component.canArchive = false;
+    fixture.componentRef.setInput('canCreate', false);
+    fixture.componentRef.setInput('canChangeParent', false);
+    fixture.componentRef.setInput('canArchive', false);
     fixture.detectChanges();
 
     expect(button('action-create').disabled).toBeTrue();
